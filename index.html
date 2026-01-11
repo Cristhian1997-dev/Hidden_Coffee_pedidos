@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hidden Coffee | Menú</title>
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+
+<body>
+  <!-- HEADER -->
+  <header class="topbar">
+    <div class="wrap topbar-row">
+      <div class="brand">
+        <div class="brand-title">Hidden <span>Coffee</span></div>
+        <div class="brand-sub">Nuestro menú</div>
+      </div>
+
+      <!-- Botón carrito con burbuja -->
+      <button id="cartBtn" class="cart-btn" type="button" aria-label="Abrir carrito">
+        🛒
+        <span id="cartBadge" class="badge" aria-label="cantidad en carrito">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- CONTENIDO -->
+  <main class="wrap">
+    <section class="toolbar">
+      <input id="search" class="search" type="search" placeholder="Buscar (ej: capuccino)" />
+      <div id="categoryChips" class="chips"></div>
+    </section>
+
+    <section id="menuGrid" class="grid"></section>
+    <p class="muted small">Todos los derechos reservados Hidden Coffee, Panajachel, Sololá, Guatemala C.A</p>
+  </main>
+
+  <!-- DRAWER CARRITO -->
+  <aside id="cartDrawer" class="drawer" aria-hidden="true">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h2>Carrito</h2>
+        <button id="closeCartBtn" class="icon-btn" type="button" aria-label="Cerrar carrito">✕</button>
+      </div>
+
+      <div id="cartItems" class="cart-items"></div>
+
+      <div class="cart-summary">
+        <div class="sum-row">
+          <span>Total</span>
+          <strong id="cartTotal">Q0</strong>
+        </div>
+        <button id="checkoutBtn" class="primary" type="button">Finalizar pedido</button>
+        <p class="muted small">El pedido se envía por WhatsApp con tu resumen.</p>
+      </div>
+    </div>
+
+    <button id="drawerBackdrop" class="backdrop" aria-label="Cerrar"></button>
+  </aside>
+
+  <!-- MODAL: OPCIONES DE LECHE -->
+  <div id="milkModal" class="modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 id="milkTitle">Elegí tu leche</h3>
+        <button id="closeMilkModal" class="icon-btn" type="button">✕</button>
+      </div>
+
+      <div id="milkBody" class="modal-body">
+        <!-- Se llena desde JS -->
+      </div>
+
+      <div class="modal-actions">
+        <button id="cancelMilk" class="ghost" type="button">Cancelar</button>
+        <button id="confirmMilk" class="primary" type="button">Agregar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CHECKOUT -->
+  <div id="checkoutModal" class="modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3>Datos del pedido</h3>
+        <button id="closeCheckoutModal" class="icon-btn" type="button">✕</button>
+      </div>
+
+      <form id="checkoutForm" class="modal-body" novalidate>
+        <div class="field">
+          <label>Nombre *</label>
+          <input id="name" type="text" placeholder="Tu nombre" required />
+          <small class="error" data-err="name"></small>
+        </div>
+
+        <div class="field">
+          <label>Teléfono *</label>
+          <input id="phone" type="tel" placeholder="502..." required />
+          <small class="error" data-err="phone"></small>
+        </div>
+
+        <div class="field">
+          <label>Tipo de pedido *</label>
+          <div class="segmented" id="fulfillment">
+            <button type="button" data-type="delivery" class="seg active">Entrega</button>
+            <button type="button" data-type="pickup" class="seg">Recoger</button>
+            <button type="button" data-type="table" class="seg">Reservar mesa</button>
+          </div>
+          <small class="error" data-err="fulfillment"></small>
+        </div>
+
+        <!-- Secciones dinámicas -->
+        <div id="deliveryFields" class="field">
+          <label>Dirección *</label>
+          <input id="address" type="text" placeholder="Zona, colonia, referencia..." />
+          <small class="error" data-err="address"></small>
+        </div>
+
+        <div id="pickupFields" class="field hidden">
+          <label>Hora para recoger *</label>
+          <input id="pickupTime" type="time" min="08:00" max="20:00" step="900"/>
+          <small class="error" data-err="pickupTime"></small>
+        </div>
+
+        <div id="tableFields" class="field hidden">
+          <label>Detalles de la reserva *</label>
+          <div class="row2">
+            <input id="tablePeople" type="number" min="1" step="1" placeholder="Personas" />
+            <input id="tableTime" type="time" min="08:00" max="20:00" step="900" />
+          </div>
+          <small class="error" data-err="table"></small>
+        </div>
+
+        <div class="field">
+          <label>Notas (opcional)</label>
+          <textarea id="notes" rows="3" placeholder="Sin azúcar, sin canela, etc."></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button id="cancelCheckout" class="ghost" type="button">Cancelar</button>
+          <button class="primary" type="submit">Enviar por WhatsApp</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/menu-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

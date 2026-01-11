@@ -1,0 +1,256 @@
+:root{
+  --bg:#f7f7f7;
+  --card:#ffffff;
+  --text:#111;
+  --muted:#6b6b6b;
+  --border:#e6e6e6;
+  --accent:#b8742a; /* café */
+}
+
+*{ box-sizing:border-box; }
+body{ margin:0; font-family:system-ui, Arial, sans-serif; background:var(--bg); color:var(--text); }
+.wrap{ max-width:980px; margin:0 auto; padding:16px; }
+
+.topbar{
+  position:sticky; top:0; z-index:20;
+  background:rgba(247,247,247,.95);
+  backdrop-filter: blur(8px);
+  border-bottom:1px solid var(--border);
+}
+.topbar-row{ display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.brand-title{ font-size:22px; font-weight:800; }
+.brand-title span{ color:var(--accent); }
+.brand-sub{ font-size:13px; color:var(--muted); }
+
+.cart-btn{
+  position:relative;
+  border:1px solid var(--border);
+  background:var(--card);
+  border-radius:14px;
+  padding:10px 12px;
+  cursor:pointer;
+  font-size:18px;
+}
+.badge{
+  position:absolute; top:-7px; right:-7px;
+  background:var(--accent);
+  color:white;
+  border-radius:999px;
+  font-size:12px;
+  padding:2px 7px;
+  min-width:20px;
+  text-align:center;
+  border:2px solid var(--bg);
+}
+
+.toolbar{ display:flex; flex-direction:column; gap:10px; margin-top:10px; }
+.search{
+  width:100%;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:var(--card);
+}
+.chips{ display:flex; flex-wrap:wrap; gap:8px; }
+.chip{
+  border:1px solid var(--border);
+  background:var(--card);
+  padding:8px 10px;
+  border-radius:999px;
+  cursor:pointer;
+  font-size:14px;
+}
+.chip.active{ border-color:var(--text); }
+
+.grid{
+  margin-top:14px;
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:12px;
+}
+.card{
+  border:1px solid var(--border);
+  background:var(--card);
+  border-radius:18px;
+  padding:12px;
+  cursor:pointer;
+  transition: transform .05s ease;
+}
+.card:active{ transform: scale(0.99); }
+.card h4{ margin:0 0 6px; font-size:16px; }
+.card p{ margin:0; color:var(--muted); font-size:13px; }
+.card .row{ margin-top:10px; display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.price{ font-weight:900; }
+.add-btn{
+  border:none; background:var(--accent); color:white;
+  border-radius:12px; padding:9px 10px; cursor:pointer;
+  font-weight:700;
+}
+
+.muted{ color:var(--muted);}
+.small{ font-size:12px; }
+
+/* Drawer carrito */
+.drawer{ 
+    position:fixed; 
+    inset:0; 
+    display:none; 
+    z-index:50; 
+}
+.drawer.show{ 
+    display:block; 
+}
+.backdrop{ 
+    position:absolute; 
+    inset:0; 
+    background:rgba(0,0,0,.18); 
+    border:none; 
+    z-index: 1;
+}
+.drawer-panel{
+  position:absolute; 
+  right:0; 
+  top:0; 
+  height:100%; 
+  width:min(420px, 92vw);
+  background:var(--card); 
+  border-left:1px solid var(--border);
+  padding:12px;
+  display:flex; 
+  flex-direction:column;
+  z-index: 2;
+}
+.drawer-header{ display:flex; align-items:center; justify-content:space-between; }
+.icon-btn{
+  border:1px solid var(--border);
+  background:var(--card);
+  border-radius:12px;
+  padding:8px 10px;
+  cursor:pointer;
+}
+
+.cart-items{ flex:1; overflow:auto; padding:8px 0; }
+.cart-item{
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:10px;
+  margin:10px 0;
+}
+.cart-item .top{ display:flex; justify-content:space-between; gap:10px; }
+.cart-item .name{ font-weight:800; }
+.cart-item .meta{ font-size:12px; color:var(--muted); margin-top:4px; }
+.qty{
+  display:flex; align-items:center; gap:8px; margin-top:10px;
+}
+.qty button{
+  border:1px solid var(--border);
+  background:var(--card);
+  border-radius:10px;
+  padding:6px 10px;
+  cursor:pointer;
+}
+.qty .n{ min-width:20px; text-align:center; font-weight:800; }
+
+.cart-summary{ border-top:1px solid var(--border); padding-top:10px; }
+.sum-row{ display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+.primary{
+  width:100%;
+  border:none;
+  background:var(--accent);
+  color:white;
+  border-radius:14px;
+  padding:12px;
+  font-weight:900;
+  cursor:pointer;
+}
+.ghost{
+  border:1px solid var(--border);
+  background:var(--card);
+  border-radius:14px;
+  padding:12px;
+  cursor:pointer;
+}
+
+/* Modales */
+.modal{ position:fixed; inset:0; display:none; z-index:60; }
+.modal.show{ display:block; }
+.modal::before{
+  content:""; position:absolute; inset:0; background:rgba(0,0,0,.35);
+}
+.modal-card{
+  position:relative;
+  width:min(520px, 92vw);
+  margin:10vh auto;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  overflow:hidden;
+}
+.modal-header{
+  display:flex; justify-content:space-between; align-items:center;
+  padding:12px; border-bottom:1px solid var(--border);
+}
+.modal-body{ padding:12px; }
+.modal-actions{
+  display:flex; gap:10px; padding:12px; border-top:1px solid var(--border);
+}
+.modal-actions .ghost, .modal-actions .primary{ width:50%; }
+
+.option{
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:10px;
+  display:flex; justify-content:space-between; align-items:center;
+  margin:10px 0;
+  cursor:pointer;
+}
+.option input{ margin-right:10px; }
+.option .extra{ font-weight:800; color:var(--accent); }
+
+.field{ margin:10px 0; display:flex; flex-direction:column; gap:6px; }
+.field input, .field textarea{
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:12px;
+  font-size:14px;
+}
+.error{ color:#b00020; min-height:16px; }
+.hidden{ display:none; }
+.row2{ display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
+
+.segmented{ display:flex; gap:8px; }
+.seg{
+  flex:1;
+  border:1px solid var(--border);
+  background:var(--card);
+  border-radius:14px;
+  padding:10px;
+  cursor:pointer;
+  font-weight:800;
+}
+.seg.active{ border-color:var(--text); }
+
+/* Toast */
+.toast{
+  position:fixed;
+  left:50%; bottom:18px;
+  transform:translateX(-50%);
+  background:#111;
+  color:white;
+  padding:10px 12px;
+  border-radius:14px;
+  display:none;
+  max-width:min(520px, 92vw);
+  font-size:14px;
+}
+.toast.show{ display:block; }
+
+/* Responsive */
+@media (max-width: 900px){
+  .grid{ grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px){
+  .grid{ grid-template-columns: 1fr; }
+  /* En móvil quitamos el botón y se usa tap al card */
+  .add-btn{ display:none; }
+}
